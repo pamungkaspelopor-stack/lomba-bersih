@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Penilaian Lomba Kebersihan Kelas - SDN 190 Cisaranten Kidul</title>
+  <style>
+    :root {
+      --bg-a: #090d16;
+      --bg-b: #1e1b4b;
+      --bg-c: #0f766e;
+      --accent-indigo: #4f46e5;
+      --accent-violet: #7c3aed;
+      --accent-emerald: #059669;
+      --accent-cyan: #0284c7;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --glass-surface: rgba(255, 255, 255, 0.88);
+      --glass-card: rgba(255, 255, 255, 0.95);
+      --glass-border: rgba(255, 255, 255, 0.55);
+      --text-dark: #0f172a;
+      --text-sub: #475569;
+      --line: #cbd5e1;
+      --radius: 16px;
+      --shadow-main: 0 18px 40px rgba(2, 6, 23, 0.34);
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(124, 58, 237, 0.38), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.32), transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.32), transparent 45%),
+        linear-gradient(135deg, var(--bg-a) 0%, var(--bg-b) 50%, var(--bg-c) 100%);
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    body.login-mode {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    body.app-mode {
+      padding: 18px;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 375px;
+      background: var(--glass-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-main);
+    }
+
+    .app-desc {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.45;
+      background: linear-gradient(135deg, #1e1b4b, #0f766e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 18px;
+    }
+
+    .token-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .token-input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      background: #fff;
+    }
+
+    .token-input:focus,
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    input[type="url"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent-indigo);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-lihat {
+      padding: 0 14px;
+      background: linear-gradient(135deg, #e0e7ff, #ccfbf1);
+      color: #1e293b;
+      border: 1px solid #c7d2fe;
+      white-space: nowrap;
+    }
+
+    .btn-lihat:hover {
+      background: linear-gradient(135deg, #c7d2fe, #99f6e4);
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 11px 14px;
+      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-violet));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+    }
+
+    .btn-login:hover {
+      background: linear-gradient(135deg, #4338ca, #6d28d9);
+    }
+
+    .login-msg {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-rose);
+      text-align: center;
+      min-height: 18px;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .glass-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 242, 255, 0.94) 55%, rgba(236, 253, 245, 0.94) 100%);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-emerald));
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
+      flex-shrink: 0;
+    }
+
+    .header-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .header-sub {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+    }
+
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #e0e7ff, #ddd6fe);
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+    }
+
+    .sync-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .dot.local {
+      background: #f59e0b;
+    }
+
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-indigo), var(--accent-cyan)); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #4338ca, #0369a1); }
+    .btn-emerald { background: linear-gradient(135deg, var(--accent-emerald), #0d9488); color: #fff; }
+    .btn-emerald:hover:not(:disabled) { background: linear-gradient(135deg, #047857, #0f766e); }
+    .btn-amber { background: linear-gradient(135deg, var(--accent-amber), #ea580c); color: #fff; }
+    .btn-danger { background: linear-gradient(135deg, var(--accent-rose), #be123c); color: #fff; }
+    .btn-outline { background: #fff; color: #1e293b; border: 1px solid var(--line); }
+    .btn-outline:hover:not(:disabled) { background: #f8fafc; }
+
+    .judge-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-box {
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+    }
+
+    .kpi-indigo { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
+    .kpi-emerald { background: linear-gradient(135deg, #059669, #0284c7); }
+    .kpi-amber { background: linear-gradient(135deg, #d97706, #e11d48); }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.92;
+    }
+
+    .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 900;
+      margin-top: 3px;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.85);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-violet));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.3);
+    }
+
+    .day-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px;
+      background: linear-gradient(135deg, #eef2ff, #ecfeff);
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .day-btn {
+      flex: 1;
+      min-width: 96px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-weight: 800;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+
+    .day-btn.active {
+      background: linear-gradient(135deg, var(--accent-emerald), var(--accent-cyan));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+    }
+
+    .day-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 900;
+      margin-top: 4px;
+      color: #1e1b4b;
+    }
+
+    .stat-sub {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .podium-clean-card {
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
+      border-color: #a7f3d0;
+    }
+
+    .podium-dirty-card {
+      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%);
+      border-color: #fecdd3;
+    }
+
+    .podium-stage {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .podium-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 6px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .podium-first {
+      border: 2px solid #f59e0b;
+      background: #fffbeb;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      font-weight: 800;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: #fafbff;
+    }
+
+    tbody tr:hover td {
+      background: #f0fdf4;
+    }
+
+    .num {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-in {
+      width: 66px !important;
+      text-align: center;
+      font-weight: 700;
+      padding: 6px !important;
+    }
+
+    .note-in {
+      min-width: 145px;
+      padding: 6px 8px !important;
+      font-size: 0.83rem !important;
+    }
+
+    .score-today {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-weight: 800;
+    }
+
+    .score-cum {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 800;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="url"],
+    select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--line);
+      border-radius: 9px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text-dark);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .b-sangat { background: #dcfce7; color: #166534; }
+    .b-bersih { background: #dbeafe; color: #1e40af; }
+    .b-cukup { background: #fef3c7; color: #92400e; }
+    .b-kurang { background: #ffe4e6; color: #9f1239; }
+    .b-belum { background: #f1f5f9; color: #475569; }
+
+    .lock-banner {
+      background: #fff1f2;
+      color: #9f1239;
+      border: 1px solid #fecdd3;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 10px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.78rem;
+      max-height: 240px;
+      overflow: auto;
+      white-space: pre;
+      margin-top: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="login-mode">
+  <section id="loginView" class="login-box">
+    <p class="app-desc">
+      Aplikasi Penilaian Lomba Kebersihan Kelas SDN 190 Cisaranten Kidul
+    </p>
+    <div class="token-row">
+      <input
+        type="password"
+        id="tokenInput"
+        class="token-input"
+        placeholder="Masukkan token"
+        autocomplete="off"
+      />
+      <button type="button" class="btn btn-lihat" id="btnLihat">Lihat</button>
+    </div>
+    <button type="button" class="btn btn-login" id="btnLogin">Login</button>
+    <p class="login-msg" id="loginMsg"></p>
+  </section>
+
+  <div id="appView" class="container hidden">
+    <header class="glass-card app-header">
+      <div class="brand-wrap">
+        <div class="brand-icon">190</div>
+        <div>
+          <div class="header-title">Lomba Kebersihan Kelas — SDN 190 Cisaranten Kidul</div>
+          <div class="header-sub">Penilaian 5 Hari &bull; 3 Dewan Juri &bull; 16 Peserta Kelas</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="sync-pill" id="syncPill">
+          <span class="dot local" id="syncDot"></span>
+          <span id="syncText">Lokal</span>
+        </span>
+        <span class="pill" id="rolePill"></span>
+        <button type="button" class="btn btn-outline btn-sm" id="btnLogout">Keluar</button>
+      </div>
+    </header>
+
+    <main id="judgePanel" class="hidden">
+      <div id="judgeLockBanner" class="lock-banner hidden">
+        Penilaian sedang dikunci oleh Panitia. Data hanya dapat dilihat.
+      </div>
+
+      <div class="judge-kpi-grid">
+        <div class="kpi-box kpi-indigo">
+          <div class="kpi-label">Progres Hari Ini</div>
+          <div class="kpi-val" id="kpiDayProg">0 / 16</div>
+          <div class="kpi-sub" id="kpiDayLabel">Hari ke-1 selesai dinilai</div>
+        </div>
+        <div class="kpi-box kpi-emerald">
+          <div class="kpi-label">Rata-Rata Nilai Hari Ini</div>
+          <div class="kpi-val" id="kpiDayAvg">0.00</div>
+          <div class="kpi-sub">Skor harian kelas yang dinilai</div>
+        </div>
+        <div class="kpi-box kpi-amber">
+          <div class="kpi-label">Rata-Rata Akumulasi 5 Hari</div>
+          <div class="kpi-val" id="kpiCumAvg">0.00</div>
+          <div class="kpi-sub">Gabungan seluruh hari dinilai</div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+          <div>
+            <div style="font-size:1.06rem; font-weight:800;" id="judgeNameTitle">Panel Juri</div>
+            <div style="font-size:0.84rem; color:#475569;" id="judgeProgress">0 / 16 Kelas dinilai</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnJudgeSync">Kirim ke Cloud</button>
+            <button type="button" class="btn btn-danger btn-sm" id="btnResetJudge">Reset Nilai Saya</button>
+          </div>
+        </div>
+
+        <div class="day-tabs" id="dayTabs"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="num" style="width:46px;">No</th>
+                <th>Kelas Peserta</th>
+                <th class="num">Lantai &amp; Kaca (35%)</th>
+                <th class="num">Meja, Kursi &amp; Papan (35%)</th>
+                <th class="num">Sampah (30%)</th>
+                <th class="num" id="thTodayScore">Total Nilai Hari Ini</th>
+                <th class="num">Nilai Akhir (5 Hari)</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody id="judgeBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <main id="adminPanel" class="hidden">
+      <div class="tabs" id="adminTabs">
+        <button type="button" class="tab-btn active" data-tab="rekap">Rekap &amp; Klasemen</button>
+        <button type="button" class="tab-btn" data-tab="kelas">Daftar 16 Kelas</button>
+        <button type="button" class="tab-btn" data-tab="token">Token</button>
+        <button type="button" class="tab-btn" data-tab="cloud">Google Sheets &amp; Ekspor</button>
+      </div>
+
+      <div id="panel-rekap">
+        <div class="stats-grid">
+          <div class="glass-card">
+            <div class="stat-label">Progres Input</div>
+            <div class="stat-value" id="statPct">0%</div>
+            <div class="stat-sub" id="statCount">0 / 240 input</div>
+          </div>
+          <div class="glass-card">
+            <div class="stat-label">Rata-Rata Sekolah</div>
+            <div class="stat-value" id="statAvg">0.00</div>
+            <div class="stat-sub">Kelas yang sudah dinilai</div>
+          </div>
+          <div class="glass-card">
+            <div class="stat-label">Nilai Tertinggi</div>
+            <div class="stat-value" id="statTop">0.00</div>
+            <div class="stat-sub" id="statTopName">Belum ada data</div>
+          </div>
+        </div>
+
+        <div class="glass-card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label for="dayFilter" style="font-weight:700; font-size:0.86rem;">Periode:</label>
+            <select id="dayFilter" style="width:auto; padding:6px 10px; font-weight:700;">
+              <option value="all">Kumulatif 5 Hari</option>
+              <option value="1">Hari ke-1</option>
+              <option value="2">Hari ke-2</option>
+              <option value="3">Hari ke-3</option>
+              <option value="4">Hari ke-4</option>
+              <option value="5">Hari ke-5</option>
+            </select>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-amber btn-sm" id="btnLock">Kunci Penilaian</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnManualPull">Tarik Cloud Sekarang</button>
+            <button type="button" class="btn btn-emerald btn-sm" id="btnCsv">Unduh CSV</button>
+          </div>
+        </div>
+
+        <div class="podium-grid">
+          <div class="glass-card podium-clean-card">
+            <div style="font-weight:800; color:#065f46;">Top 3 Kelas Terbersih</div>
+            <div class="podium-stage" id="podiumClean"></div>
+          </div>
+          <div class="glass-card podium-dirty-card">
+            <div style="font-weight:800; color:#9f1239;">Top 3 Kelas Terkotor</div>
+            <div class="podium-stage" id="podiumDirty"></div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:10px;">
+            <div style="font-weight:800; font-size:1.02rem;">Klasemen Sementara</div>
+            <div style="font-size:0.8rem; color:#475569;" id="autoSyncNote">Auto-masuk aktif tiap 10 detik saat URL GAS terhubung</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="num" style="width:65px;">Rank</th>
+                  <th>Kelas Peserta</th>
+                  <th class="num">Jaenuri</th>
+                  <th class="num">Muhyiddin</th>
+                  <th class="num">Frisca</th>
+                  <th class="num">Nilai Akhir</th>
+                  <th class="num">Predikat</th>
+                </tr>
+              </thead>
+              <tbody id="rankBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-kelas" class="hidden">
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+            <div style="font-weight:800;">Daftar 16 Kelas Peserta</div>
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveClasses">Simpan Kelas</button>
+          </div>
+          <div class="form-grid" id="classInputs"></div>
+        </div>
+      </div>
+
+      <div id="panel-token" class="hidden">
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+            <div style="font-weight:800;">Pengaturan Token Akses</div>
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveTokens">Simpan Token</button>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="tkAdmin">Token Panitia</label>
+              <input type="text" id="tkAdmin" class="token-input" />
+            </div>
+            <div class="field">
+              <label for="tkJ1">Token Juri 1 (Jaenuri)</label>
+              <input type="text" id="tkJ1" class="token-input" />
+            </div>
+            <div class="field">
+              <label for="tkJ2">Token Juri 2 (Muhyiddin)</label>
+              <input type="text" id="tkJ2" class="token-input" />
+            </div>
+            <div class="field">
+              <label for="tkJ3">Token Juri 3 (Frisca)</label>
+              <input type="text" id="tkJ3" class="token-input" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-cloud" class="hidden">
+        <div class="glass-card">
+          <div style="font-weight:800; margin-bottom:10px;">Koneksi Google Sheets (Web App URL)</div>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="gasUrl">URL Google Apps Script (/exec)</label>
+            <input type="url" id="gasUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveGas">Simpan URL</button>
+            <button type="button" class="btn btn-emerald btn-sm" id="btnCopyShare">Salin Link Juri (?gas=)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnPushNow">Kirim Data ke Cloud</button>
+          </div>
+          <div class="code-box" id="gasCodeBox"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'sdn190_kebersihan_fixed_v1';
+      const SESSION_KEY = 'sdn190_kebersihan_role_v1';
+      const CHANNEL_NAME = 'sdn190_kebersihan_bc_v1';
+      const POLL_MS = 10000;
+
+      const DEFAULT_TOKENS = {
+        admin: 'PANITIA-190',
+        j1: 'JAENURI-190',
+        j2: 'MUHYIDDIN-190',
+        j3: 'FRISCA-190'
+      };
+
+      const JUDGE_INFO = {
+        j1: 'Juri 1 (Jaenuri)',
+        j2: 'Juri 2 (Muhyiddin)',
+        j3: 'Juri 3 (Frisca)'
+      };
+
+      const DEFAULT_CLASSES = [
+        '1A dan 2A', '1B dan 2B', '1C dan 2C', '1D dan 2F',
+        '1E dan 2E', '2D', '3A dan 4A', '3B dan 4B',
+        '3C dan 4C', '3D dan 4D', '3E dan 4E', '5A dan 6A',
+        '5B dan 6B', '5C dan 6C', '5D dan 6D', '5E dan 6E'
+      ];
+
+      const GAS_CODE = [
+        'function doGet(e) {',
+        '  var ss = SpreadsheetApp.getActiveSpreadsheet();',
+        '  var sh = ss.getSheetByName("DB_KEBERSIHAN") || ss.insertSheet("DB_KEBERSIHAN");',
+        '  var raw = sh.getRange("A1").getValue();',
+        '  return ContentService.createTextOutput(raw ? String(raw) : JSON.stringify({ empty: true }))',
+        '    .setMimeType(ContentService.MimeType.JSON);',
+        '}',
+        '',
+        'function doPost(e) {',
+        '  var lock = LockService.getScriptLock();',
+        '  lock.tryLock(10000);',
+        '  try {',
+        '    var ss = SpreadsheetApp.getActiveSpreadsheet();',
+        '    var sh = ss.getSheetByName("DB_KEBERSIHAN") || ss.insertSheet("DB_KEBERSIHAN");',
+        '    var payload = JSON.parse(e.postData.contents);',
+        '    var curRaw = sh.getRange("A1").getValue();',
+        '    var cur = curRaw ? JSON.parse(curRaw) : null;',
+        '    if (cur && payload.role && payload.role !== "admin" && cur.scores && payload.scores) {',
+        '      cur.scores[payload.role] = payload.scores[payload.role];',
+        '      cur.updatedAt = new Date().toISOString();',
+        '      sh.getRange("A1").setValue(JSON.stringify(cur));',
+        '      return ContentService.createTextOutput(JSON.stringify({ ok: true, data: cur }))',
+        '        .setMimeType(ContentService.MimeType.JSON);',
+        '    }',
+        '    payload.updatedAt = new Date().toISOString();',
+        '    sh.getRange("A1").setValue(JSON.stringify(payload));',
+        '    return ContentService.createTextOutput(JSON.stringify({ ok: true, data: payload }))',
+        '      .setMimeType(ContentService.MimeType.JSON);',
+        '  } catch (err) {',
+        '    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) }))',
+        '      .setMimeType(ContentService.MimeType.JSON);',
+        '  } finally {',
+        '    lock.releaseLock();',
+        '  }',
+        '}'
+      ].join('\n');
+
+      function emptyScores() {
+        const s = { j1: {}, j2: {}, j3: {} };
+        ['j1', 'j2', 'j3'].forEach(function (jk) {
+          for (let d = 1; d <= 5; d++) {
+            s[jk][d] = {};
+            for (let c = 0; c < 16; c++) {
+              s[jk][d][c] = { a: '', b: '', c: '', note: '' };
+            }
+          }
+        });
+        return s;
+      }
+
+      function defaultState() {
+        return {
+          tokens: Object.assign({}, DEFAULT_TOKENS),
+          classes: DEFAULT_CLASSES.slice(),
+          locked: false,
+          gasUrl: '',
+          scores: emptyScores(),
+          updatedAt: new Date().toISOString()
+        };
+      }
+
+      function normalize(raw) {
+        const base = defaultState();
+        if (!raw || typeof raw !== 'object') return base;
+        if (raw.tokens) {
+          base.tokens = {
+            admin: String(raw.tokens.admin || DEFAULT_TOKENS.admin).trim().toUpperCase(),
+            j1: String(raw.tokens.j1 || DEFAULT_TOKENS.j1).trim().toUpperCase(),
+            j2: String(raw.tokens.j2 || DEFAULT_TOKENS.j2).trim().toUpperCase(),
+            j3: String(raw.tokens.j3 || DEFAULT_TOKENS.j3).trim().toUpperCase()
+          };
+        }
+        if (Array.isArray(raw.classes) && raw.classes.length === 16) {
+          base.classes = raw.classes.map(function (v, i) {
+            return String(v || DEFAULT_CLASSES[i]).trim();
+          });
+        }
+        base.locked = Boolean(raw.locked);
+        base.gasUrl = String(raw.gasUrl || '').trim();
+        base.updatedAt = raw.updatedAt || base.updatedAt;
+        if (raw.scores) {
+          ['j1', 'j2', 'j3'].forEach(function (jk) {
+            if (!raw.scores[jk]) return;
+            for (let d = 1; d <= 5; d++) {
+              if (!raw.scores[jk][d]) continue;
+              for (let c = 0; c < 16; c++) {
+                const e = raw.scores[jk][d][c];
+                if (e && typeof e === 'object') {
+                  base.scores[jk][d][c] = {
+                    a: e.a === '' || e.a === null || e.a === undefined ? '' : Number(e.a),
+                    b: e.b === '' || e.b === null || e.b === undefined ? '' : Number(e.b),
+                    c: e.c === '' || e.c === null || e.c === undefined ? '' : Number(e.c),
+                    note: String(e.note || '')
+                  };
+                }
+              }
+            }
+          });
+        }
+        return base;
+      }
+
+      function loadInitial() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? normalize(JSON.parse(raw)) : defaultState();
+        } catch (err) {
+          return defaultState();
+        }
+      }
+
+      let state = loadInitial();
+      let role = sessionStorage.getItem(SESSION_KEY) || null;
+      let judgeDay = 1;
+      let adminTab = 'rekap';
+      let pollId = null;
+      let pushTimer = null;
+      let lastDigest = JSON.stringify(state.scores);
+
+      try {
+        const qGas = new URLSearchParams(window.location.search).get('gas');
+        if (qGas && qGas.trim()) {
+          state.gasUrl = qGas.trim();
+          saveLocal(false);
+        }
+      } catch (e) {}
+
+      let bc = null;
+      if ('BroadcastChannel' in window) {
+        bc = new BroadcastChannel(CHANNEL_NAME);
+        bc.onmessage = function (ev) {
+          if (ev.data && ev.data.type === 'SYNC') {
+            state = normalize(ev.data.payload);
+            lastDigest = JSON.stringify(state.scores);
+            renderView();
+          }
+        };
+      }
+
+      window.addEventListener('storage', function (ev) {
+        if (ev.key === STORAGE_KEY && ev.newValue) {
+          try {
+            state = normalize(JSON.parse(ev.newValue));
+            lastDigest = JSON.stringify(state.scores);
+            renderView();
+          } catch (e) {}
+        }
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && role === 'admin' && state.gasUrl) {
+          pullCloud(true);
+        }
+      });
+
+      window.addEventListener('focus', function () {
+        if (role === 'admin' && state.gasUrl) {
+          pullCloud(true);
+        }
+      });
+
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2600);
+      }
+
+      function updateSyncBadge(text, isCloud) {
+        document.getElementById('syncText').textContent = text;
+        const dot = document.getElementById('syncDot');
+        if (isCloud) dot.classList.remove('local');
+        else dot.classList.add('local');
+      }
+
+      function saveLocal(sendCloud) {
+        state.updatedAt = new Date().toISOString();
+        lastDigest = JSON.stringify(state.scores);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        if (bc) bc.postMessage({ type: 'SYNC', payload: state });
+        updateSyncBadge(state.gasUrl ? 'Cloud Aktif' : 'Lokal', Boolean(state.gasUrl));
+        if (sendCloud && state.gasUrl) {
+          clearTimeout(pushTimer);
+          pushTimer = setTimeout(function () {
+            pushCloud(true);
+          }, 600);
+        }
+      }
+
+      async function pushCloud(silent) {
+        if (!state.gasUrl) {
+          if (!silent) toast('URL Google Apps Script belum diatur.');
+          return;
+        }
+        try {
+          const payload = Object.assign({}, state, { role: role || 'admin' });
+          const res = await fetch(state.gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (data && data.ok) {
+            if (data.data && data.data.scores) {
+              const keepUrl = state.gasUrl;
+              const norm = normalize(data.data);
+              norm.gasUrl = keepUrl;
+              if (role && role !== 'admin') norm.scores[role] = state.scores[role];
+              state = norm;
+              lastDigest = JSON.stringify(state.scores);
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            }
+            updateSyncBadge('Cloud Aktif', true);
+            if (!silent) toast('Terkirim ke Google Sheets.');
+          }
+        } catch (err) {
+          if (!silent) toast('Gagal mengirim ke Cloud.');
+        }
+      }
+
+      async function pullCloud(silent) {
+        if (!state.gasUrl) {
+          if (!silent) toast('URL Google Apps Script belum diatur.');
+          return;
+        }
+        try {
+          const sep = state.gasUrl.indexOf('?') === -1 ? '?' : '&';
+          const res = await fetch(state.gasUrl + sep + '_t=' + Date.now(), {
+            method: 'GET',
+            cache: 'no-store'
+          });
+          const data = await res.json();
+          if (data && !data.empty && data.scores) {
+            const keepUrl = state.gasUrl;
+            const norm = normalize(data);
+            norm.gasUrl = keepUrl;
+            const digest = JSON.stringify(norm.scores);
+            const changed = digest !== lastDigest || norm.locked !== state.locked;
+            state.scores = norm.scores;
+            state.locked = norm.locked;
+            state.updatedAt = norm.updatedAt;
+            if (adminTab === 'rekap') {
+              state.classes = norm.classes;
+              state.tokens = norm.tokens;
+            }
+            lastDigest = digest;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            updateSyncBadge('Cloud Aktif', true);
+            if (role === 'admin' && adminTab === 'rekap' && (changed || !silent)) {
+              renderAdminRekap();
+            } else if (role && role !== 'admin' && changed) {
+              renderJudge();
+            }
+            if (!silent) toast('Data Cloud diperbarui.');
+          }
+        } catch (err) {
+          if (!silent) toast('Gagal menarik data dari Cloud.');
+        }
+      }
+
+      function startPolling() {
+        stopPolling();
+        if (!state.gasUrl || role !== 'admin') return;
+        pullCloud(true);
+        pollId = setInterval(function () {
+          if (!document.hidden && role === 'admin' && state.gasUrl) {
+            pullCloud(true);
+          }
+        }, POLL_MS);
+      }
+
+      function stopPolling() {
+        if (pollId) {
+          clearInterval(pollId);
+          pollId = null;
+        }
+      }
+
+      const tokenInput = document.getElementById('tokenInput');
+      const btnLihat = document.getElementById('btnLihat');
+      const btnLogin = document.getElementById('btnLogin');
+      const loginMsg = document.getElementById('loginMsg');
+
+      tokenInput.addEventListener('input', function () {
+        this.value = this.value.toUpperCase().replace(/\s+/g, '');
+        loginMsg.textContent = '';
+      });
+
+      tokenInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') doLogin();
+      });
+
+      btnLihat.addEventListener('click', function () {
+        const hidden = tokenInput.type === 'password';
+        tokenInput.type = hidden ? 'text' : 'password';
+        btnLihat.textContent = hidden ? 'Sembunyi' : 'Lihat';
+      });
+
+      btnLogin.addEventListener('click', doLogin);
+
+      function doLogin() {
+        const val = tokenInput.value.trim().toUpperCase();
+        if (!val) {
+          loginMsg.textContent = 'Masukkan token terlebih dahulu.';
+          tokenInput.focus();
+          return;
+        }
+        let found = null;
+        if (val === state.tokens.admin) found = 'admin';
+        else if (val === state.tokens.j1) found = 'j1';
+        else if (val === state.tokens.j2) found = 'j2';
+        else if (val === state.tokens.j3) found = 'j3';
+
+        if (!found) {
+          loginMsg.textContent = 'Token tidak valid.';
+          return;
+        }
+
+        role = found;
+        sessionStorage.setItem(SESSION_KEY, role);
+        tokenInput.value = '';
+        tokenInput.type = 'password';
+        btnLihat.textContent = 'Lihat';
+        loginMsg.textContent = '';
+        renderView();
+        if (role === 'admin' && state.gasUrl) startPolling();
+        else if (state.gasUrl) pullCloud(true);
+      }
+
+      document.getElementById('btnLogout').addEventListener('click', function () {
+        stopPolling();
+        role = null;
+        sessionStorage.removeItem(SESSION_KEY);
+        renderView();
+      });
+
+      function renderView() {
+        const loginView = document.getElementById('loginView');
+        const appView = document.getElementById('appView');
+        const judgePanel = document.getElementById('judgePanel');
+        const adminPanel = document.getElementById('adminPanel');
+
+        updateSyncBadge(state.gasUrl ? 'Cloud Aktif' : 'Lokal', Boolean(state.gasUrl));
+
+        if (!role) {
+          stopPolling();
+          document.body.className = 'login-mode';
+          loginView.classList.remove('hidden');
+          appView.classList.add('hidden');
+          return;
+        }
+
+        document.body.className = 'app-mode';
+        loginView.classList.add('hidden');
+        appView.classList.remove('hidden');
+
+        if (role === 'admin') {
+          judgePanel.classList.add('hidden');
+          adminPanel.classList.remove('hidden');
+          document.getElementById('rolePill').textContent = 'Panitia / Admin';
+          renderAdmin();
+          if (state.gasUrl && !pollId) startPolling();
+        } else {
+          stopPolling();
+          adminPanel.classList.add('hidden');
+          judgePanel.classList.remove('hidden');
+          document.getElementById('rolePill').textContent = JUDGE_INFO[role];
+          renderJudge();
+        }
+      }
+
+      function calcScore(entry) {
+        if (!entry) return null;
+        const a = parseFloat(entry.a);
+        const b = parseFloat(entry.b);
+        const c = parseFloat(entry.c);
+        if (isNaN(a) || isNaN(b) || isNaN(c)) return null;
+        return Number(((((a * 0.35) + (b * 0.35) + (c * 0.30)) / 4) * 100).toFixed(2));
+      }
+
+      function calcJudgeFiveDayAvg(jk, classIdx) {
+        let sum = 0;
+        let cnt = 0;
+        for (let d = 1; d <= 5; d++) {
+          const s = calcScore(state.scores[jk][d][classIdx]);
+          if (s !== null) {
+            sum += s;
+            cnt++;
+          }
+        }
+        return cnt > 0 ? { avg: Number((sum / cnt).toFixed(2)), daysCount: cnt } : { avg: null, daysCount: 0 };
+      }
+
+      function updateJudgeStatsBar() {
+        let doneToday = 0;
+        let sumToday = 0;
+        let sumCumAllClasses = 0;
+        let cumClassesCount = 0;
+
+        for (let i = 0; i < 16; i++) {
+          const todayS = calcScore(state.scores[role][judgeDay][i]);
+          if (todayS !== null) {
+            doneToday++;
+            sumToday += todayS;
+          }
+          const cumInfo = calcJudgeFiveDayAvg(role, i);
+          if (cumInfo.avg !== null) {
+            sumCumAllClasses += cumInfo.avg;
+            cumClassesCount++;
+          }
+        }
+
+        document.getElementById('kpiDayProg').textContent = doneToday + ' / 16';
+        document.getElementById('kpiDayLabel').textContent = 'Hari ke-' + judgeDay + ' selesai dinilai';
+        document.getElementById('kpiDayAvg').textContent = doneToday > 0 ? (sumToday / doneToday).toFixed(2) : '0.00';
+        document.getElementById('kpiCumAvg').textContent = cumClassesCount > 0 ? (sumCumAllClasses / cumClassesCount).toFixed(2) : '0.00';
+        document.getElementById('judgeProgress').textContent =
+          'Hari ke-' + judgeDay + ': ' + doneToday + ' / 16 Kelas selesai dinilai';
+
+        const activeSub = document.querySelector('#dayTabs .day-btn.active .day-sub');
+        if (activeSub) activeSub.textContent = doneToday + '/16';
+      }
+
+      function renderJudge() {
+        document.getElementById('judgeNameTitle').textContent = 'Panel Penilaian — ' + JUDGE_INFO[role];
+        document.getElementById('thTodayScore').innerHTML = 'Total Nilai Hari Ini<br><small>(Hari ke-' + judgeDay + ')</small>';
+
+        const lockBanner = document.getElementById('judgeLockBanner');
+        const btnReset = document.getElementById('btnResetJudge');
+        lockBanner.classList.toggle('hidden', !state.locked);
+        btnReset.disabled = state.locked;
+
+        const dayTabs = document.getElementById('dayTabs');
+        dayTabs.innerHTML = '';
+        for (let d = 1; d <= 5; d++) {
+          let cnt = 0;
+          for (let c = 0; c < 16; c++) {
+            if (calcScore(state.scores[role][d][c]) !== null) cnt++;
+          }
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'day-btn' + (judgeDay === d ? ' active' : '');
+          b.innerHTML = 'Hari ' + d + '<span class="day-sub">' + cnt + '/16</span>';
+          b.addEventListener('click', function () {
+            judgeDay = d;
+            renderJudge();
+          });
+          dayTabs.appendChild(b);
+        }
+
+        const tbody = document.getElementById('judgeBody');
+        tbody.innerHTML = '';
+
+        for (let i = 0; i < 16; i++) {
+          const entry = state.scores[role][judgeDay][i];
+          const todayTot = calcScore(entry);
+          const cumInfo = calcJudgeFiveDayAvg(role, i);
+          const cumText = cumInfo.avg !== null
+            ? cumInfo.avg.toFixed(2) + ' <small style="font-weight:600;">(' + cumInfo.daysCount + ' hr)</small>'
+            : '-';
+
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td class="num"><strong>' + (i + 1) + '</strong></td>' +
+            '<td><strong>' + esc(state.classes[i]) + '</strong></td>' +
+            '<td class="num"><input type="number" min="1" max="4" step="0.1" class="score-in" data-i="' + i + '" data-f="a" value="' + (entry.a === '' ? '' : entry.a) + '" ' + (state.locked ? 'disabled' : '') + ' /></td>' +
+            '<td class="num"><input type="number" min="1" max="4" step="0.1" class="score-in" data-i="' + i + '" data-f="b" value="' + (entry.b === '' ? '' : entry.b) + '" ' + (state.locked ? 'disabled' : '') + ' /></td>' +
+            '<td class="num"><input type="number" min="1" max="4" step="0.1" class="score-in" data-i="' + i + '" data-f="c" value="' + (entry.c === '' ? '' : entry.c) + '" ' + (state.locked ? 'disabled' : '') + ' /></td>' +
+            '<td class="num"><span class="score-today" id="tot-' + i + '">' + (todayTot !== null ? todayTot.toFixed(2) : '-') + '</span></td>' +
+            '<td class="num"><span class="score-cum" id="cum-' + i + '">' + cumText + '</span></td>' +
+            '<td><input type="text" class="note-in" data-i="' + i + '" data-f="note" value="' + escAttr(entry.note) + '" placeholder="Catatan..." ' + (state.locked ? 'disabled' : '') + ' /></td>';
+          tbody.appendChild(tr);
+        }
+
+        updateJudgeStatsBar();
+
+        tbody.querySelectorAll('.score-in').forEach(function (inp) {
+          inp.addEventListener('input', function () {
+            const idx = Number(this.getAttribute('data-i'));
+            const field = this.getAttribute('data-f');
+            if (this.value === '') {
+              state.scores[role][judgeDay][idx][field] = '';
+            } else {
+              let n = parseFloat(this.value);
+              if (n > 4) { n = 4; this.value = '4'; }
+              else if (n < 1 && n !== 0) { n = 1; this.value = '1'; }
+              else if (n === 0) { n = 1; this.value = '1'; }
+              state.scores[role][judgeDay][idx][field] = n;
+            }
+
+            const t = calcScore(state.scores[role][judgeDay][idx]);
+            document.getElementById('tot-' + idx).textContent = t !== null ? t.toFixed(2) : '-';
+
+            const cumInfo = calcJudgeFiveDayAvg(role, idx);
+            document.getElementById('cum-' + idx).innerHTML = cumInfo.avg !== null
+              ? cumInfo.avg.toFixed(2) + ' <small style="font-weight:600;">(' + cumInfo.daysCount + ' hr)</small>'
+              : '-';
+
+            updateJudgeStatsBar();
+            saveLocal(true);
+          });
+        });
+
+        tbody.querySelectorAll('.note-in').forEach(function (inp) {
+          inp.addEventListener('input', function () {
+            const idx = Number(this.getAttribute('data-i'));
+            state.scores[role][judgeDay][idx].note = this.value;
+            saveLocal(true);
+          });
+        });
+      }
+
+      document.getElementById('btnJudgeSync').addEventListener('click', function () {
+        pushCloud(false);
+      });
+
+      document.getElementById('btnResetJudge').addEventListener('click', function () {
+        if (state.locked || !confirm('Reset semua nilai Anda?')) return;
+        for (let d = 1; d <= 5; d++) {
+          for (let c = 0; c < 16; c++) {
+            state.scores[role][d][c] = { a: '', b: '', c: '', note: '' };
+          }
+        }
+        saveLocal(true);
+        renderJudge();
+        toast('Nilai Anda direset.');
+      });
+
+      document.querySelectorAll('#adminTabs .tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          adminTab = this.getAttribute('data-tab');
+          document.querySelectorAll('#adminTabs .tab-btn').forEach(function (b) {
+            b.classList.remove('active');
+          });
+          this.classList.add('active');
+          renderAdmin();
+          if (adminTab === 'rekap' && state.gasUrl) pullCloud(true);
+        });
+      });
+
+      function renderAdmin() {
+        ['rekap', 'kelas', 'token', 'cloud'].forEach(function (t) {
+          document.getElementById('panel-' + t).classList.toggle('hidden', t !== adminTab);
+        });
+        if (adminTab === 'rekap') renderAdminRekap();
+        if (adminTab === 'kelas') renderClassesForm();
+        if (adminTab === 'token') renderTokensForm();
+        if (adminTab === 'cloud') renderCloudForm();
+      }
+
+      function judgeAvg(jk, idx, filter) {
+        const days = filter === 'all' ? [1, 2, 3, 4, 5] : [Number(filter)];
+        let sum = 0;
+        let cnt = 0;
+        days.forEach(function (d) {
+          const s = calcScore(state.scores[jk][d][idx]);
+          if (s !== null) { sum += s; cnt++; }
+        });
+        return cnt > 0 ? Number((sum / cnt).toFixed(2)) : null;
+      }
+
+      function predicate(score) {
+        if (score === null) return { label: 'Belum Dinilai', cls: 'b-belum' };
+        if (score >= 90) return { label: 'Sangat Bersih', cls: 'b-sangat' };
+        if (score >= 80) return { label: 'Bersih', cls: 'b-bersih' };
+        if (score >= 70) return { label: 'Cukup Bersih', cls: 'b-cukup' };
+        return { label: 'Perlu Pembinaan', cls: 'b-kurang' };
+      }
+
+      function renderAdminRekap() {
+        const filter = document.getElementById('dayFilter').value;
+        const lockBtn = document.getElementById('btnLock');
+        lockBtn.textContent = state.locked ? 'Buka Kunci' : 'Kunci Penilaian';
+        document.getElementById('autoSyncNote').textContent = state.gasUrl
+          ? 'Auto-masuk aktif tiap 10 detik dari Google Sheets'
+          : 'Atur URL Google Sheets di tab Google Sheets & Ekspor untuk lintas perangkat';
+
+        let filled = 0;
+        ['j1', 'j2', 'j3'].forEach(function (jk) {
+          for (let d = 1; d <= 5; d++) {
+            for (let c = 0; c < 16; c++) {
+              if (calcScore(state.scores[jk][d][c]) !== null) filled++;
+            }
+          }
+        });
+        document.getElementById('statPct').textContent = ((filled / 240) * 100).toFixed(1) + '%';
+        document.getElementById('statCount').textContent = filled + ' / 240 input';
+
+        const rows = [];
+        for (let i = 0; i < 16; i++) {
+          const s1 = judgeAvg('j1', i, filter);
+          const s2 = judgeAvg('j2', i, filter);
+          const s3 = judgeAvg('j3', i, filter);
+          const arr = [s1, s2, s3].filter(function (v) { return v !== null; });
+          const fin = arr.length ? Number((arr.reduce(function (a, b) { return a + b; }, 0) / arr.length).toFixed(2)) : null;
+          rows.push({ idx: i, name: state.classes[i], s1: s1, s2: s2, s3: s3, fin: fin });
+        }
+
+        const graded = rows.filter(function (r) { return r.fin !== null; });
+        if (graded.length) {
+          const avg = graded.reduce(function (a, b) { return a + b.fin; }, 0) / graded.length;
+          document.getElementById('statAvg').textContent = avg.toFixed(2);
+          const desc = graded.slice().sort(function (a, b) { return b.fin - a.fin; });
+          document.getElementById('statTop').textContent = desc[0].fin.toFixed(2);
+          document.getElementById('statTopName').textContent = desc[0].name;
+        } else {
+          document.getElementById('statAvg').textContent = '0.00';
+          document.getElementById('statTop').textContent = '0.00';
+          document.getElementById('statTopName').textContent = 'Belum ada data';
+        }
+
+        const descAll = graded.slice().sort(function (a, b) { return b.fin - a.fin; });
+        const ascAll = graded.slice().sort(function (a, b) { return a.fin - b.fin; });
+        document.getElementById('podiumClean').innerHTML = buildPodium(descAll, '#059669');
+        document.getElementById('podiumDirty').innerHTML = buildPodium(ascAll, '#e11d48');
+
+        const ranked = rows.slice().sort(function (a, b) {
+          if (a.fin === null && b.fin === null) return a.idx - b.idx;
+          if (a.fin === null) return 1;
+          if (b.fin === null) return -1;
+          if (b.fin !== a.fin) return b.fin - a.fin;
+          return a.idx - b.idx;
+        });
+
+        const tbody = document.getElementById('rankBody');
+        tbody.innerHTML = '';
+        ranked.forEach(function (r, pos) {
+          const p = predicate(r.fin);
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td class="num"><strong>#' + (pos + 1) + '</strong></td>' +
+            '<td><strong>' + esc(r.name) + '</strong></td>' +
+            '<td class="num">' + (r.s1 !== null ? r.s1.toFixed(2) : '-') + '</td>' +
+            '<td class="num">' + (r.s2 !== null ? r.s2.toFixed(2) : '-') + '</td>' +
+            '<td class="num">' + (r.s3 !== null ? r.s3.toFixed(2) : '-') + '</td>' +
+            '<td class="num"><strong style="color:#4f46e5;">' + (r.fin !== null ? r.fin.toFixed(2) : '-') + '</strong></td>' +
+            '<td class="num"><span class="badge ' + p.cls + '">' + p.label + '</span></td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      function buildPodium(list, color) {
+        return [1, 0, 2].map(function (pos) {
+          const item = list[pos];
+          const label = ['Juara 1', 'Juara 2', 'Juara 3'][pos];
+          if (!item) {
+            return '<div class="podium-card"><div style="font-size:0.75rem;font-weight:700;">' + label + '</div><div>-</div></div>';
+          }
+          return '<div class="podium-card ' + (pos === 0 ? 'podium-first' : '') + '">' +
+            '<div style="font-size:0.75rem;font-weight:800;color:' + color + ';">' + label + '</div>' +
+            '<div style="font-weight:800;font-size:0.88rem;margin:3px 0;">' + esc(item.name) + '</div>' +
+            '<div style="font-weight:800;color:' + color + ';">' + item.fin.toFixed(2) + '</div>' +
+            '</div>';
+        }).join('');
+      }
+
+      document.getElementById('dayFilter').addEventListener('change', renderAdminRekap);
+      document.getElementById('btnManualPull').addEventListener('click', function () { pullCloud(false); });
+      document.getElementById('btnLock').addEventListener('click', function () {
+        state.locked = !state.locked;
+        saveLocal(true);
+        renderAdminRekap();
+        toast(state.locked ? 'Penilaian dikunci.' : 'Penilaian dibuka.');
+      });
+
+      function renderClassesForm() {
+        const wrap = document.getElementById('classInputs');
+        wrap.innerHTML = '';
+        state.classes.forEach(function (c, i) {
+          const d = document.createElement('div');
+          d.className = 'field';
+          d.innerHTML = '<label>Kelas #' + (i + 1) + '</label><input type="text" id="c-' + i + '" value="' + escAttr(c) + '" />';
+          wrap.appendChild(d);
+        });
+      }
+
+      document.getElementById('btnSaveClasses').addEventListener('click', function () {
+        const next = [];
+        for (let i = 0; i < 16; i++) {
+          const v = document.getElementById('c-' + i).value.trim();
+          if (!v) { toast('Nama kelas #' + (i + 1) + ' kosong.'); return; }
+          next.push(v);
+        }
+        state.classes = next;
+        saveLocal(true);
+        toast('Daftar kelas disimpan.');
+      });
+
+      function renderTokensForm() {
+        document.getElementById('tkAdmin').value = state.tokens.admin;
+        document.getElementById('tkJ1').value = state.tokens.j1;
+        document.getElementById('tkJ2').value = state.tokens.j2;
+        document.getElementById('tkJ3').value = state.tokens.j3;
+      }
+
+      document.getElementById('btnSaveTokens').addEventListener('click', function () {
+        const a = document.getElementById('tkAdmin').value.trim().toUpperCase().replace(/\s+/g, '');
+        const j1 = document.getElementById('tkJ1').value.trim().toUpperCase().replace(/\s+/g, '');
+        const j2 = document.getElementById('tkJ2').value.trim().toUpperCase().replace(/\s+/g, '');
+        const j3 = document.getElementById('tkJ3').value.trim().toUpperCase().replace(/\s+/g, '');
+        if (!a || !j1 || !j2 || !j3) { toast('Semua token wajib diisi.'); return; }
+        if (new Set([a, j1, j2, j3]).size < 4) { toast('Token tidak boleh sama.'); return; }
+        state.tokens = { admin: a, j1: j1, j2: j2, j3: j3 };
+        saveLocal(true);
+        toast('Token disimpan.');
+      });
+
+      function renderCloudForm() {
+        document.getElementById('gasUrl').value = state.gasUrl || '';
+        document.getElementById('gasCodeBox').textContent = GAS_CODE;
+      }
+
+      document.getElementById('btnSaveGas').addEventListener('click', function () {
+        state.gasUrl = document.getElementById('gasUrl').value.trim();
+        saveLocal(false);
+        if (state.gasUrl) startPolling();
+        else stopPolling();
+        toast('URL Google Apps Script disimpan.');
+      });
+
+      document.getElementById('btnPushNow').addEventListener('click', function () {
+        pushCloud(false);
+      });
+
+      document.getElementById('btnCopyShare').addEventListener('click', function () {
+        const base = window.location.origin + window.location.pathname;
+        const url = state.gasUrl ? base + '?gas=' + encodeURIComponent(state.gasUrl) : base;
+        navigator.clipboard.writeText(url).then(function () {
+          toast('Link juri disalin.');
+        }).catch(function () {
+          toast(url);
+        });
+      });
+
+      document.getElementById('btnCsv').addEventListener('click', function () {
+        const filter = document.getElementById('dayFilter').value;
+        const lines = [['Peringkat', 'Kelas', 'Jaenuri', 'Muhyiddin', 'Frisca', 'Nilai Akhir', 'Predikat']];
+        for (let i = 0; i < 16; i++) {
+          const s1 = judgeAvg('j1', i, filter);
+          const s2 = judgeAvg('j2', i, filter);
+          const s3 = judgeAvg('j3', i, filter);
+          const arr = [s1, s2, s3].filter(function (v) { return v !== null; });
+          const fin = arr.length ? (arr.reduce(function (a, b) { return a + b; }, 0) / arr.length).toFixed(2) : '';
+          const p = predicate(fin === '' ? null : Number(fin)).label;
+          lines.push([i + 1, state.classes[i], s1 ?? '', s2 ?? '', s3 ?? '', fin, p]);
+        }
+        const csv = '\uFEFF' + lines.map(function (r) {
+          return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(',');
+        }).join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'Rekap_Kebersihan_SDN190.csv';
+        a.click();
+        toast('CSV diunduh.');
+      });
+
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function escAttr(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      renderView();
+    })();
+  </script>
+</body>
+</html>
